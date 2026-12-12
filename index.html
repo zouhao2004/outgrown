@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失控温室 · OUTGROWN</title>
+<meta name="description" content="30 天、35 格、每天一次行动。浇水、修剪、嫁接，培育目标植物，也别让藤蔓占满温室。无战斗的单机回合制经营游戏。">
+<meta name="theme-color" content="#103e38">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="canonical" href="https://zouhao2004.github.io/outgrown/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="失控温室 · OUTGROWN">
+<meta property="og:description" content="明天是生长雨。今天，你会嫁接最后一株花，还是先修剪藤蔓？">
+<meta property="og:url" content="https://zouhao2004.github.io/outgrown/">
+<meta property="og:image" content="https://zouhao2004.github.io/outgrown/media/cover.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="失控温室：夕阳下的玻璃温室与五种植物">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="失控温室 · OUTGROWN">
+<meta name="twitter:description" content="每天一次行动，在 30 天里培育目标植物，守住最后一格空地。">
+<meta name="twitter:image" content="https://zouhao2004.github.io/outgrown/media/cover.png">
+<link rel="stylesheet" href="styles/game.css">
+</head>
+<body>
+<header><div class="wrap top"><h1><span data-icon="house"></span>失控温室</h1><span class="tag">OUTGROWN</span><button id="help" data-icon="book">园艺手册</button><button id="reset" data-icon="back" hidden>主菜单</button></div></header>
+<div class="wrap" id="notice" role="alert" hidden></div>
+<main class="wrap" id="home">
+ <section class="hero">
+  <img src="assets/conservatory.svg" alt="黄昏，山间的玻璃温室亮起了灯" id="scene">
+  <div class="intro"><small>BOTANICAL JOURNAL　 /　 No. 06</small><h2>失控温室</h2><p>只有三十天。让珍稀的花盛开，<br>也别让藤蔓占满最后一寸土。</p><div id="record"></div></div>
+ </section>
+ <section class="dashboard"><div class="menuBtns"><button id="resume" hidden></button><button id="newGame" data-icon="sprout">开始新局</button><button id="atlas" data-icon="book">种子图鉴</button><button id="lab" data-icon="lab">永久研究</button></div>
+ <p id="summary"></p><div class="fileBtns"><button id="export" data-icon="download">导出存档</button><button id="import" data-icon="upload">导入存档</button><button id="wipe">重置全部</button></div><input type="file" accept=".json,application/json" id="file" hidden></section>
+ <footer>本地自动存档 · 更换浏览器、移动游戏或清除浏览数据前，请先导出存档。</footer>
+</main>
+<main class="wrap" id="library" hidden><section><div class="title"><h2 id="libName"></h2><b id="balance"></b></div><div class="choices"><button id="tabAtlas" data-icon="book">种子图鉴</button><button id="tabLab" data-icon="lab">永久研究</button></div><p id="libInfo"></p><div class="cards" id="cards"></div></section></main>
+<main class="wrap" id="prep" hidden><section><small class="eyebrow">培育委托　/　第 30 天验收</small><h2 id="brief"></h2><p id="requirement"></p><div class="setup"><div><h3>开局种子</h3><p id="required"></p><div id="extra"></div><h3>自动设备 · 最多一台</h3><select id="equip" aria-label="选择设备"></select><p id="description"></p></div><div><h3 id="position"></h3><div id="map"></div></div></div><button id="begin">进入温室 →</button></section></main>
+<main class="wrap" id="game" hidden>
+  <div class="strip"><div class="day">第 <b id="day">01</b> / 30 天</div><div class="track"><i id="progress"></i></div><div id="weather"></div></div>
+  <div class="layout">
+   <section class="plot"><div class="title"><h2><span id="mission"></span> <b id="score"></b></h2><span id="count"></span></div><p id="goal"></p>
+    <div class="bed"><div id="grid" aria-label="温室地块"></div><div id="sky" aria-hidden="true"></div></div>
+    <div class="legend"><span><i></i> 水分</span><span>★ 达标</span><span>◆ 性状</span><span>↗ 待繁殖</span><span class="warn">! 缺水或濒死</span></div>
+   </section>
+   <aside>
+    <section id="details"></section>
+    <section class="tools"><div class="title"><h2>今日操作</h2><small id="bag"></small></div><div class="choices" id="actions"><button id="water" data-icon="drop">浇水</button><button id="prune" data-icon="cut">修剪</button><button id="graft" data-icon="graft">嫁接</button><button id="sow" data-icon="sprout">播种</button><button id="wait" data-icon="eye">观察</button></div>
+    <select id="options" aria-label="种子或供体性状" hidden></select><p id="hint" aria-live="polite"></p><button id="commit" disabled>确认操作 →</button></section>
+   </aside>
+  </div>
+  <section class="log"><strong data-icon="book">温室日志</strong><span id="log" role="status"></span></section>
+  <footer>连续两天满格，或植物和种子全部耗尽即失败。　·　右键或 Esc 取消操作　·　<span id="machine"></span></footer>
+</main>
+<dialog id="guide" aria-label="园艺手册"><div class="title"><h2>园艺手册</h2><button id="closeGuide">关闭</button></div><div class="choices" id="chapters"><button>入门</button><button>植物</button><button>天气</button><button>设备</button></div><div id="pages"></div></dialog>
+<dialog id="mutation"><h2>发现自然变异</h2><div id="mutArt"></div><p id="mutant"></p><div id="mutChoices"></div></dialog>
+<dialog id="modal"><h2 id="heading"></h2><p id="message"></p><div id="rewards"></div><div class="choices"><button id="cancel">返回</button><button id="again">领取并返回</button></div></dialog>
+<script src="data/plants.js"></script><script src="scripts/engine.js"></script><script src="scripts/season.js"></script><script src="data/research.js"></script><script src="scripts/save.js"></script><script src="scripts/flora.js"></script><script src="scripts/presentation.js"></script><script src="scripts/ui.js"></script><script src="scripts/menu.js"></script>
+</body></html>
